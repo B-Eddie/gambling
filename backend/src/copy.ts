@@ -1,0 +1,169 @@
+export const copy = {
+  site: {
+    title: "THEOREM CASINO",
+    tagline: "THE ONLY CASINO WHERE THE HOUSE ALWAYS WINS AND THE ODDS ARE 100%",
+    subline:
+      "GENERATE A NUMBER. TEST IT AGAINST THE GREATEST UNSOLVED PROBLEMS IN MATHEMATICS. FAIL TO DISPROVE THEM. EVERYONE HAS SO FAR.",
+    welcome: "WELCOME, GAMBLER. NOBODY HAS EVER WON. STATISTICALLY, YOU WON'T EITHER.",
+    freeTrial: "FREE TRIAL: 5 SPINS*",
+    freeTrialFootnote: "*UNENFORCEABLE, WE KNOW",
+  },
+  spin: {
+    button: "SPIN THE NUMBER",
+    spinning: "SPINNING...",
+    generating: "GENERATING A NUMBER YOU HAVEN'T THOUGHT OF...",
+    charged: (n: string) => `CHARGED ${n} CREDITS. THE HOUSE THANKS YOU.`,
+    freeSpin: (n: number) => `FREE SPIN ${n}/5. THERE IS NO CATCH. WE ARE JUST NICE.`,
+    winningBanner: "CONGRATULATIONS. YOU HAVE DISPROVEN NOTHING.",
+    nearMiss: "SO CLOSE. THE NUMBER WAS ALMOST THE COUNTEREXAMPLE. IT WAS OFF BY EVERYTHING.",
+    infinityBanner: "THE JACKPOT. PAYOUTS ARE IMAGINARY. THE HOUSE CLAIMS IT FOR ITSELF.",
+    noFunds:
+      "INSUFFICIENT CREDITS. THE NUMBER WAS NOT GENERATED. IT HAS NO IDEA THIS HAPPENED.",
+    interjections: [
+      "A MATHEMATICIAN LOOKED AT YOUR NUMBER. IT WAS FINE.",
+      "CHECKING... STILL CHECKING... THIS IS WHAT MATHEMATICS FEELS LIKE.",
+      "YOUR NUMBER HAS BEEN ADDED TO THE BOTTOM OF THE PILE.",
+      "THE CHECK ENGINEERS ARE CONFIDENT.",
+      "PLEASE DO NOT CLOSE YOUR BROWSER. NOT THAT IT MATTERS. THE RESULT IS ALREADY KNOWN.",
+      "THE NUMBER IS BEING TAKEN VERY SERIOUSLY.",
+    ],
+  },
+  checks: {
+    goldbach: {
+      name: "GOLDBACH'S CONJECTURE",
+      hint: "EVERY EVEN NUMBER ≥ 4 IS THE SUM OF TWO PRIMES.",
+      checked: (p: string, q: string) =>
+        `VERIFIED: ${p} + ${q}. IT WORKS. AGAIN. GOLDBACH SURVIVES YOUR NUMBER.`,
+      refused: "THIS NUMBER IS ODD. GOLDBACH DOES NOT APPLY. WE TESTED IT ANYWAY.",
+      ceremonial: (digits: number) =>
+        `THIS CHECK WOULD TAKE LONGER THAN THE UNIVERSE. SO WE DIDN'T RUN IT. YOUR NUMBER HAS ${digits} DIGITS. THE UNIVERSE DOES NOT.`,
+      noPair:
+        "NO PAIR FOUND WITHIN 10,000 PRIMES. THIS IS EXTREMELY SUSPICIOUS. THE MATHEMATICS AUTHORITIES HAVE BEEN NOTIFIED.",
+    },
+    collatz: {
+      name: "THE COLLATZ CONJECTURE",
+      hint: "REPEAT: IF EVEN, HALVE. IF ODD, TRIPLE AND ADD ONE. EVERYONE ENDS AT 1.",
+      reached1: (steps: string) =>
+        `REACHED 1 IN ${steps} STEPS. AS PREDICTED BY EVERY NUMBER BEFORE YOU.`,
+      already1: "YOUR NUMBER WAS ALREADY 1. IT HAD NOWHERE TO GO.",
+      capped:
+        "STILL RUNNING AFTER 1,000,000 STEPS. THE UNIVERSE MAY END FIRST. WE HAVE MOVED ON WITHOUT IT.",
+      refused: "THERE IS NO NUMBER. THE COLLATZ CONJECTURE IS UNAFFECTED.",
+    },
+    twins: {
+      name: "THE TWIN PRIME CONJECTURE",
+      hint: "THERE ARE INFINITELY MANY PRIMES TWO APART. (ALLEGEDLY.)",
+      found:
+        "A TWIN PRIME PAIR. THERE ARE INFINITELY MANY OF THEM. THIS CHANGES NOTHING.",
+      notFound: "NOT TWIN PRIMES. THE TWIN PRIME CONJECTURE SURVIVES.",
+      refused: "THERE IS NO NUMBER. THE CONJECTURE REMAINS A CONJECTURE.",
+    },
+    millennial: [
+      {
+        id: "p-vs-np",
+        name: "P VS NP",
+        checked: "THIS NUMBER HAS NOT SETTLED P VS NP. MOST NUMBERS HAVEN'T.",
+        whyLost: "THE NUMBER WAS NOT A PROOF. IT WAS NEVER GOING TO BE A PROOF.",
+      },
+      {
+        id: "riemann",
+        name: "THE RIEMANN HYPOTHESIS",
+        checked:
+          "THE RIEMANN HYPOTHESIS REMAINS UNSETTLED. YOUR NUMBER WAS NOT THE COUNTEREXAMPLE.",
+        whyLost: "THE ZEROS DID NOT NOTICE YOUR NUMBER.",
+      },
+      {
+        id: "navier-stokes",
+        name: "NAVIER–STOKES",
+        checked: "NAVIER–STOKES REMAINS UNSOLVED. YOUR NUMBER IS NOT A FLUID.",
+        whyLost: "YOUR NUMBER LACKS THE REQUIRED SMOOTHNESS.",
+      },
+      {
+        id: "yang-mills",
+        name: "YANG–MILLS",
+        checked: "THE MASS GAP PERSISTS. YOUR NUMBER HAS NO MASS.",
+        whyLost: "NO MASS. NO GAP. NO PRIZE.",
+      },
+      {
+        id: "bsd",
+        name: "BIRCH AND SWINNERTON-DYER",
+        checked:
+          "THE BIRCH AND SWINNERTON-DYER CONJECTURE SURVIVES. IT IS UNRELATED TO YOUR NUMBER.",
+        whyLost: "YOUR NUMBER IS NOT AN ELLIPTIC CURVE. NOT EVEN A LITTLE.",
+      },
+      {
+        id: "hodge",
+        name: "THE HODGE CONJECTURE",
+        checked: "THE HODGE CONJECTURE SURVIVES. YOUR NUMBER IS NOT A VARIETY.",
+        whyLost: "HODGE CYCLES REQUIRE A MORE SPATIAL NUMBER.",
+      },
+      {
+        id: "poincare",
+        name: "POINCARÉ",
+        checked:
+          "POINCARÉ WAS ALREADY PROVEN. IT IS A VERY NICE THEOREM. NOT BY YOUR NUMBER.",
+        whyLost: "THE PRIZE WAS CLAIMED IN 2003. YOU WERE NOT THE CLAIMANT.",
+      },
+    ],
+  },
+  certificate: {
+    title: "CERTIFICATE OF UNCLAIMED PRIZE",
+    body:
+      "THIS IS TO CERTIFY THAT THE NUMBER ON THIS CERTIFICATE WAS SUBJECTED TO THE GREATEST CHECKS IN MATHEMATICS AND FAILED TO DISPROVE ANY OF THEM.",
+    line: "CONGRATULATIONS. YOU HAVE DISPROVEN NOTHING.",
+    signed: "THE HOUSE",
+    seal: "★ CERTIFIED: UNIMPRESSIVE ★",
+    download: "DOWNLOAD CERTIFICATE (PNG)",
+    view: "VIEW CERTIFICATE",
+    issue: (n: string) => `ISSUED TO GAMBLER #${n}. VALUE: $0.00. PRICELESS AS A WARNING.`,
+  },
+  wallet: {
+    credits: (n: string) => `${n} CREDITS`,
+    freeSpins: (n: number) => `${n} FREE SPINS LEFT`,
+    deposit: "DEPOSIT",
+    cashOut: "CASH OUT",
+    zero: "0 CREDITS",
+  },
+  deposit: {
+    title: "FAKE CHECKOUT",
+    sub:
+      "THIS FORM LOOKS REAL. IT IS NOT. THERE IS NO PAYMENT. THERE HAS NEVER BEEN A PAYMENT.",
+    cardNumber: "CARD NUMBER",
+    cardExpiry: "EXPIRY",
+    cardCvv: "CVV",
+    cardName: "NAME ON CARD",
+    submit: "PAY 100 CREDITS",
+    processing: "PROCESSING YOUR IMAGINARY PAYMENT...",
+    declined:
+      "YOUR CARD WAS DECLINED FOR BEING IMAGINARY.",
+    granted:
+      "BUT WE HAVE NO WAY TO VERIFY THAT. CREDITS GRANTED ANYWAY. THANK YOU FOR YOUR IMAGINARY PAYMENT.",
+    amount: (n: number) => `+${n} CREDITS`,
+  },
+  cashOut: {
+    title: "CASH OUT",
+    nothing: "THERE IS NOTHING TO CASH OUT.",
+    balance: (n: string) =>
+      `YOUR BALANCE IS ${n} CREDITS. CREDITS ARE NOT MONEY. THEY ARE VIBES.`,
+    why: "THERE IS NO CASH-OUT BUTTON FOR A REASON.",
+    back: "BACK TO THE NUMBERS",
+  },
+  ticker: {
+    wins: "WINS: 0",
+    winsExplain: "THIS NUMBER HAS NEVER CHANGED. IT NEVER WILL.",
+    incinerated: "CREDITS INCINERATED",
+    checkedToday: "NUMBERS CHECKED TODAY",
+    allTime: "NUMBERS CHECKED (ALL TIME)",
+    biggest: "BIGGEST NUMBER EVER CHECKED",
+    losers: "LUCKY LOSERS",
+    ladder: "LADDER OF LOSERS",
+  },
+  tiers: {
+    pick: "CHOOSE YOUR NUMBER SIZE",
+    hint: "BIGGER NUMBERS ARE MORE LIKELY TO BE IMPORTANT. THIS IS A LIE. ALL NUMBERS ARE EQUALLY UNIMPORTANT.",
+  },
+  errors: {
+    generic: "SOMETHING WENT WRONG. THE HOUSE APOLOGIZES. THE NUMBER DOES NOT.",
+    tierNotFound: "THAT TIER DOES NOT EXIST. THE NUMBER YOU IMAGINED IT WITH DOES.",
+  },
+} as const;
