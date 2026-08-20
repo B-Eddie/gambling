@@ -7,7 +7,7 @@ export interface CheckResult {
   name: string;
   status: "checked" | "refused" | "ceremonial" | "capped" | "suspicious";
   detail: string;
-  meta?: Record<string, string | number | boolean>;
+  meta?: Record<string, string | number | boolean | null>;
 }
 
 export const GOLDBACH_REAL_MAX_DIGITS = 14;

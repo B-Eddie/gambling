@@ -6,9 +6,12 @@ Generate a number. Test it against the greatest unsolved problems in mathematics
 Fail to disprove them. Everyone has so far.
 
 A deadpan parody casino: you pay fake credits to spin random numbers against
-Goldbach, Collatz, the twin prime conjecture, and the Millennium Prize Problems.
-The checks are real where they're computable and ceremonially honest where they
-aren't. The payout is imaginary. The certificate is notarized.
+Goldbach, Collatz, the Mertens conjecture, the odd perfect number, the
+palindrome conjecture, and Andrica's conjecture — six unsolved problems that a
+single number could actually disprove (chance of that happening: essentially
+zero; that is the point). The checks are real where they're computable and
+ceremonially honest where they aren't. The payout is imaginary. The certificate
+is notarized.
 
 - `WINS: 0` — this number has never changed. It never will.
 - Free trial: 5 spins* (*unenforceable, we know)
@@ -22,18 +25,21 @@ aren't. The payout is imaginary. The certificate is notarized.
 | Piece | Tech |
 | --- | --- |
 | Frontend | React 19 + Vite + Tailwind v4 + canvas-confetti |
-| Backend | Hono + better-sqlite3 (WAL, indexed, transaction-safe spins) |
-| Checks | BigInt Miller-Rabin (deterministic 7-witness < 3.3×10²⁴), trial-decomposition Goldbach, capped Collatz |
-| Tests | Vitest (31 unit/integration) + Playwright (6 E2E) |
+| Backend | Hono (serverless-ready), pluggable store |
+| Storage | better-sqlite3 (local dev, WAL, indexed) or in-memory store (Vercel) |
+| Checks | BigInt Miller-Rabin, trial-decomposition Goldbach, capped Collatz, Mertens function O(n^(2/3)), divisor-sum odd-perfect check, reverse-and-add palindrome check, next-prime Andrica check |
+| Tests | Vitest (42 unit/integration) + Playwright (6 E2E) |
 
 ## Run it
 
 ```bash
+npm install            # monorepo: installs backend + frontend
+
 # terminal 1 — backend on :8787
-cd backend && npm install && npm run dev
+npm run dev --prefix backend
 
 # terminal 2 — frontend on :5173 (proxies /api to the backend)
-cd frontend && npm install && npm run dev
+npm run dev --prefix frontend
 ```
 
 Then open http://localhost:5173
@@ -41,17 +47,29 @@ Then open http://localhost:5173
 ## Test it
 
 ```bash
-cd backend && npm test          # checks, wallet, idempotency, tiers
-cd frontend && npm run test:e2e # full player journeys (needs both servers)
+npm test --prefix backend   # checks, wallet, idempotency, tiers
+npm run test:e2e --prefix frontend # full player journeys (needs both servers)
 ```
 
-## Deploy notes
+## Deploy
 
-- Backend needs a **persistent disk** (better-sqlite3 does not work on
-  read-only serverless filesystems). Railway/Render with a mounted volume; the
-  whole DB driver lives behind `backend/src/db.ts` so swapping to
-  @libsql/client/Turso later is a one-file change.
-- Frontend is static — deploy anywhere.
+**Vercel** (zero config, recommended):
+
+1. Push this repo to GitHub, then Import it in Vercel (framework: Other — the
+   repo's `vercel.json` handles everything).
+2. That's it. `npm run build` produces `frontend/dist`; the API is served by the
+   catch-all function in `api/[[...route]].ts`.
+
+On Vercel the app runs the **in-memory store**: serverless functions have no
+disk, so wallets, attempts, and the ladder of losers reset whenever the function
+cold-starts. The house has no memory. For durable storage, add a store backend
+(e.g. Vercel Postgres) behind the `Store` interface in `backend/src/store.ts`.
+
+**Anywhere with a disk** (Railway/Render/your laptop): run the backend as a
+Node server — it falls back to better-sqlite3 (`data/theorem-casino.db`) with
+the same interface.
+
+- Force the store with `STORE=memory|sqlite`; Vercel picks `memory` automatically.
 - The voice (all copy) lives in `backend/src/copy.ts` and `frontend/src/copy.ts`.
   The jokes are the product; the math is the packaging.
 
@@ -60,8 +78,11 @@ cd frontend && npm run test:e2e # full player journeys (needs both servers)
 - No real payments. Ever. The moment money is real, the parody becomes the thing
   it mocks — and with a 0% win rate, that's not a casino, that's fraud.
 - The checks never lie: Goldbach is actually verified up to 14 digits, Collatz
-  actually runs (capped at 10⁶ steps), twin primes are actually tested. Above
-  that, the house says exactly why it didn't run them:
+  actually runs (capped at 10⁶ steps), the Mertens function is actually computed
+  for every number up to 10¹⁰, the odd-perfect divisor sum is actually computed
+  up to 12 digits. Above that, the house says exactly why it didn't run them:
   "THIS CHECK WOULD TAKE LONGER THAN THE UNIVERSE. SO WE DIDN'T RUN IT."
+- Only unsolved theorems that a single number could disprove get a check. The
+  house refuses to waste your number on already-proven theorems.
 
 Made for fun, math, and a $0.00 payout. — The House

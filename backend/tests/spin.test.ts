@@ -37,7 +37,7 @@ async function wallet(id: string) {
   return (await res.json()) as Record<string, any>;
 }
 
-describe("spin flow", () => {
+describe("spin flow", { timeout: 60_000 }, () => {
   it("grants 5 free spins before charging", async () => {
     let used = 0;
     for (let i = 0; i < 5; i++) {

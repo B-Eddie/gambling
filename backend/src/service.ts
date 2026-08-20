@@ -1,15 +1,16 @@
-import { getDb, FREE_SPINS, DEPOSIT_CREDITS } from "./db.ts";
+import { getStore, FREE_SPINS, DEPOSIT_CREDITS } from "./db.ts";
 import { runAllChecks } from "./checks/registry.ts";
 import { getTier, type TierId } from "./tiers.ts";
 import { randomDecimalString, INFINITY_STRING } from "./lib/numbers.ts";
 import { copy } from "./copy.ts";
+import type { AttemptRecord } from "./store.ts";
 
 export interface CheckOutcome {
   id: string;
   name: string;
   status: string;
   detail: string;
-  meta?: Record<string, string | number | boolean>;
+  meta?: Record<string, string | number | boolean | null>;
 }
 
 export interface Attempt {
@@ -43,49 +44,29 @@ function composeVerdict(tierId: TierId, checks: CheckOutcome[]): string {
   return [copy.spin.winningBanner, ...lines].join("\n");
 }
 
-function findGambler(gamblerId: string) {
-  const d = getDb();
-  const gambler = d
-    .prepare("SELECT id FROM gamblers WHERE id = ?")
-    .get(gamblerId) as { id: string } | undefined;
-  if (!gambler) {
-    d.prepare("INSERT INTO gamblers (id, created_at) VALUES (?, ?)").run(gamblerId, Date.now());
-    d.prepare("INSERT INTO wallets (gambler_id, credits, free_spins_used) VALUES (?, ?, 0)").run(
-      gamblerId,
-      0,
-    );
-  }
-  const wallet = d
-    .prepare("SELECT credits, free_spins_used FROM wallets WHERE gambler_id = ?")
-    .get(gamblerId) as { credits: number; free_spins_used: number };
-  return wallet;
-}
-
-export function getWallet(gamblerId: string): {
+export async function getWallet(gamblerId: string): Promise<{
   credits: number;
   freeSpinsUsed: number;
   freeSpinsTotal: number;
-} {
-  const w = findGambler(gamblerId);
-  return { credits: w.credits, freeSpinsUsed: w.free_spins_used, freeSpinsTotal: FREE_SPINS };
+}> {
+  const w = await getStore().then((s) => s.getWallet(gamblerId));
+  return { credits: w.credits, freeSpinsUsed: w.freeSpinsUsed, freeSpinsTotal: FREE_SPINS };
 }
 
-export function makeAttempt(
+export async function makeAttempt(
   spinId: string,
   gamblerId: string,
   tierId: string,
-): Attempt {
-  const d = getDb();
-  const existing = d
-    .prepare("SELECT * FROM attempts WHERE id = ?")
-    .get(spinId) as AttemptRow | undefined;
+): Promise<Attempt> {
+  const store = await getStore();
+  const existing = store.getAttempt(spinId);
   if (existing) return rowToAttempt(existing);
 
   const tier = getTier(tierId);
   if (!tier) throw new SpinError(400, copy.errors.tierNotFound);
 
-  const wallet = findGambler(gamblerId);
-  const freeSpin = wallet.free_spins_used < FREE_SPINS;
+  const wallet = store.getWallet(gamblerId);
+  const freeSpin = wallet.freeSpinsUsed < FREE_SPINS;
   const cost = freeSpin ? 0 : tier.price;
   if (wallet.credits < cost) {
     throw new SpinError(402, copy.spin.noFunds);
@@ -95,80 +76,48 @@ export function makeAttempt(
   const checks = runAllChecks(number);
   const verdict = composeVerdict(tier.id, checks);
 
-  const now = Date.now();
-  const tx = d.transaction(() => {
-    d.prepare(
-      "UPDATE wallets SET credits = credits - ?, free_spins_used = free_spins_used + ? WHERE gambler_id = ?",
-    ).run(cost, freeSpin ? 1 : 0, gamblerId);
-    d.prepare(
-      `INSERT INTO attempts (id, gambler_id, tier, number, tier_credits, free_spin, checks, verdict, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    ).run(
-      spinId,
+  const saved = store.recordAttempt(
+    {
+      id: spinId,
       gamblerId,
-      tier.id,
+      tier: tier.id,
       number,
-      tier.price,
-      freeSpin ? 1 : 0,
-      JSON.stringify(checks),
+      tierCredits: tier.price,
+      freeSpin,
+      checks: JSON.stringify(checks),
       verdict,
-      now,
-    );
-  });
-  tx.immediate();
-
-  const attempt: Attempt = {
-    id: spinId,
-    gamblerId,
-    tier: tier.id,
-    number,
-    tierCredits: tier.price,
-    freeSpin,
-    checks,
-    verdict,
-    createdAt: now,
-  };
-  return attempt;
+      createdAt: Date.now(),
+    },
+    cost,
+  );
+  return rowToAttempt(saved);
 }
 
-interface AttemptRow {
-  id: string;
-  gambler_id: string;
-  tier: string;
-  number: string;
-  tier_credits: number;
-  free_spin: number;
-  checks: string;
-  verdict: string;
-  created_at: number;
-}
-
-function rowToAttempt(r: AttemptRow): Attempt {
+function rowToAttempt(r: AttemptRecord): Attempt {
   return {
     id: r.id,
-    gamblerId: r.gambler_id,
+    gamblerId: r.gamblerId,
     tier: r.tier as TierId,
     number: r.number,
-    tierCredits: r.tier_credits,
-    freeSpin: r.free_spin === 1,
+    tierCredits: r.tierCredits,
+    freeSpin: r.freeSpin,
     checks: JSON.parse(r.checks),
     verdict: r.verdict,
-    createdAt: r.created_at,
+    createdAt: r.createdAt,
   };
 }
 
-export function getAttempt(id: string): Attempt | null {
-  const r = getDb().prepare("SELECT * FROM attempts WHERE id = ?").get(id) as
-    | AttemptRow
-    | undefined;
+export async function getAttempt(id: string): Promise<Attempt | null> {
+  const r = await getStore().then((s) => s.getAttempt(id));
   return r ? rowToAttempt(r) : null;
 }
 
-export function deposit(gamblerId: string): { declined: string; granted: string; credits: number } {
-  findGambler(gamblerId);
-  getDb()
-    .prepare("UPDATE wallets SET credits = credits + ? WHERE gambler_id = ?")
-    .run(DEPOSIT_CREDITS, gamblerId);
+export async function deposit(gamblerId: string): Promise<{
+  declined: string;
+  granted: string;
+  credits: number;
+}> {
+  await getStore().then((s) => s.addCredits(gamblerId, DEPOSIT_CREDITS));
   return {
     declined: copy.deposit.declined,
     granted: copy.deposit.granted,

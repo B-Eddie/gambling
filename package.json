@@ -1,0 +1,21 @@
+{
+  "name": "theorem-casino",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix frontend run build",
+    "dev": "npm --prefix backend run dev",
+    "test": "npm --prefix backend run test"
+  },
+  "dependencies": {
+    "hono": "^4.13.3"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "allowScripts": {
+    "better-sqlite3": true,
+    "esbuild": true
+  }
+}

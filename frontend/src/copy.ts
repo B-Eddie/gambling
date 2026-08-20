@@ -31,10 +31,10 @@ export const ui = {
       "PLEASE DO NOT CLOSE YOUR BROWSER. NOT THAT IT MATTERS. THE RESULT IS ALREADY KNOWN.",
     ],
     escalation: [
-      { after: 3, name: "EULER'S CONJECTURE", note: "(ALREADY DISPROVEN IN 1966. NOT BY YOU.)" },
+      { after: 3, name: "THE GILBREATH CONJECTURE", note: "(ABOUT DIFFERENCES OF PRIMES. STILL STANDING.)" },
       { after: 6, name: "THE STOCK MARKET", note: "(UNRELATED. INCLUDED FOR DRAMA.)" },
-      { after: 10, name: "FERMAT'S LAST THEOREM", note: "(ALREADY PROVEN. SORRY.)" },
-      { after: 15, name: "THE PRIME NUMBER THEOREM", note: "(PROVEN IN 1896. WE CHECK ANYWAY.)" },
+      { after: 10, name: "THE ABC CONJECTURE", note: "(PROVEN ONCE, DISPUTED FOREVER. WE CHECKED ANYWAY.)" },
+      { after: 15, name: "BROCARD'S CONJECTURE", note: "(FOUR PRIMES BETWEEN SQUARES. UNPROVEN.)" },
     ],
     wait: "THIS MAY TAKE A MOMENT. THE MATH DOES NOT CARE ABOUT YOUR MOMENT.",
     done: "ALL CHECKS COMPLETE. NONE SURPRISING.",

@@ -50,61 +50,43 @@ export const copy = {
         "STILL RUNNING AFTER 1,000,000 STEPS. THE UNIVERSE MAY END FIRST. WE HAVE MOVED ON WITHOUT IT.",
       refused: "THERE IS NO NUMBER. THE COLLATZ CONJECTURE IS UNAFFECTED.",
     },
-    twins: {
-      name: "THE TWIN PRIME CONJECTURE",
-      hint: "THERE ARE INFINITELY MANY PRIMES TWO APART. (ALLEGEDLY.)",
-      found:
-        "A TWIN PRIME PAIR. THERE ARE INFINITELY MANY OF THEM. THIS CHANGES NOTHING.",
-      notFound: "NOT TWIN PRIMES. THE TWIN PRIME CONJECTURE SURVIVES.",
-      refused: "THERE IS NO NUMBER. THE CONJECTURE REMAINS A CONJECTURE.",
+    millennial: {
+      mertens: {
+        name: "THE MERTENS CONJECTURE",
+        hint: "IF |M(n)| > √n EVER, IT FALLS. IT WAS PROVEN FALSE IN 1985. THE COUNTEREXAMPLE REMAINS LOST.",
+        checked: (m: string, boundHolds: boolean) =>
+          boundHolds
+            ? `THE MERTENS FUNCTION OF YOUR NUMBER: M(n) = ${m}. |M(n)| ≤ √n HOLDS. THE CONJECTURE SURVIVES YOUR NUMBER. THE RIEMANN HYPOTHESIS REMAINS CONSISTENT WITH IT. NOT A PROOF. NOTHING WITH ONE NUMBER IS.`
+            : `M(n) = ${m}. |M(n)| > √n. YOU HAVE FOUND THE LOST COUNTEREXAMPLE. THE MATHEMATICS AUTHORITIES HAVE BEEN NOTIFIED.`,
+        ceremonial: (digits: number) =>
+          `M(n) FOR A ${digits}-DIGIT NUMBER MEANS SUMMING THE MÖBIUS FUNCTION OVER EVERY INTEGER UP TO IT. WE COUNTED THE INTEGERS INSTEAD. THE CONJECTURE SURVIVES.`,
+      },
+      oddPerfect: {
+        name: "THE ODD PERFECT NUMBER",
+        hint: "IF ONE EXISTS, THE CONJECTURE FALLS. NONE HAS BEEN FOUND IN 2000 YEARS.",
+        notPerfect: (sum: string) =>
+          `WE SUMMED THE PROPER DIVISORS OF YOUR NUMBER: ${sum}. THEY DO NOT EQUAL YOUR NUMBER. NOT AN ODD PERFECT NUMBER. IT NEVER WAS.`,
+        found: (sum: string) =>
+          `YOUR NUMBER IS AN ODD PERFECT NUMBER. THE FIRST IN 2000 YEARS. THE PRIZE IS YOURS. THE PRIZE IS NOT REAL.`,
+        even: "YOUR NUMBER IS EVEN. IT CANNOT BE AN ODD PERFECT NUMBER. OBVIOUSLY.",
+        tooSmall:
+          "YOUR NUMBER CANNOT BE AN ODD PERFECT NUMBER. THEY MUST EXCEED 10^1500. YOURS DOES NOT. THE SEARCH CONTINUES WITHOUT IT.",
+      },
+      lychrel: {
+        name: "THE PALINDROME CONJECTURE",
+        hint: "REVERSE. ADD. REPEAT. EVERY NUMBER EVENTUALLY BECOMES A PALINDROME. ALLEGEDLY.",
+        reached: (k: string) =>
+          `YOUR NUMBER BECAME A PALINDROME IN ${k} REVERSALS. AS MOST NUMBERS DO. THE CONJECTURE SURVIVES.`,
+        capped: (k: string) =>
+          `STILL NOT A PALINDROME AFTER ${k} REVERSALS. THIS IS WHAT 196 LOOKS LIKE FROM THE INSIDE.`,
+      },
+      andrica: {
+        name: "ANDRICA'S CONJECTURE",
+        hint: "√pₙ₊₁ − √pₙ < 1 FOR ALL PRIMES. YOUR NUMBER IS THE n.",
+        checked: (next: string, gap: string) =>
+          `WE FOUND THE NEXT PRIME AFTER YOUR NUMBER: ${next}. THE GAP IS ${gap}. THE INEQUALITY HOLDS. ANDRICA SURVIVES. IT IS A VERY SHY CONJECTURE.`,
+      },
     },
-    millennial: [
-      {
-        id: "p-vs-np",
-        name: "P VS NP",
-        checked: "THIS NUMBER HAS NOT SETTLED P VS NP. MOST NUMBERS HAVEN'T.",
-        whyLost: "THE NUMBER WAS NOT A PROOF. IT WAS NEVER GOING TO BE A PROOF.",
-      },
-      {
-        id: "riemann",
-        name: "THE RIEMANN HYPOTHESIS",
-        checked:
-          "THE RIEMANN HYPOTHESIS REMAINS UNSETTLED. YOUR NUMBER WAS NOT THE COUNTEREXAMPLE.",
-        whyLost: "THE ZEROS DID NOT NOTICE YOUR NUMBER.",
-      },
-      {
-        id: "navier-stokes",
-        name: "NAVIER–STOKES",
-        checked: "NAVIER–STOKES REMAINS UNSOLVED. YOUR NUMBER IS NOT A FLUID.",
-        whyLost: "YOUR NUMBER LACKS THE REQUIRED SMOOTHNESS.",
-      },
-      {
-        id: "yang-mills",
-        name: "YANG–MILLS",
-        checked: "THE MASS GAP PERSISTS. YOUR NUMBER HAS NO MASS.",
-        whyLost: "NO MASS. NO GAP. NO PRIZE.",
-      },
-      {
-        id: "bsd",
-        name: "BIRCH AND SWINNERTON-DYER",
-        checked:
-          "THE BIRCH AND SWINNERTON-DYER CONJECTURE SURVIVES. IT IS UNRELATED TO YOUR NUMBER.",
-        whyLost: "YOUR NUMBER IS NOT AN ELLIPTIC CURVE. NOT EVEN A LITTLE.",
-      },
-      {
-        id: "hodge",
-        name: "THE HODGE CONJECTURE",
-        checked: "THE HODGE CONJECTURE SURVIVES. YOUR NUMBER IS NOT A VARIETY.",
-        whyLost: "HODGE CYCLES REQUIRE A MORE SPATIAL NUMBER.",
-      },
-      {
-        id: "poincare",
-        name: "POINCARÉ",
-        checked:
-          "POINCARÉ WAS ALREADY PROVEN. IT IS A VERY NICE THEOREM. NOT BY YOUR NUMBER.",
-        whyLost: "THE PRIZE WAS CLAIMED IN 2003. YOU WERE NOT THE CLAIMANT.",
-      },
-    ],
   },
   certificate: {
     title: "CERTIFICATE OF UNCLAIMED PRIZE",
