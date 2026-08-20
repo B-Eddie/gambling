@@ -55,10 +55,12 @@ npm run test:e2e --prefix frontend # full player journeys (needs both servers)
 
 **Vercel** (zero config, recommended):
 
-1. Push this repo to GitHub, then Import it in Vercel (framework: Other — the
-   repo's `vercel.json` handles everything).
-2. That's it. `npm run build` produces `dist/`; the API is served by the
-   catch-all function in `api/[[...route]].ts`.
+1. `vercel link --yes && vercel deploy --prod --yes` — or import this repo in
+   Vercel with the **Services** framework (the frontend/backend split lives in
+   `vercel.json`).
+2. That's it. Vercel builds the frontend service (vite → `dist`) and the
+   backend service (Hono entrypoint `backend/src/index.ts`) separately, then
+   routes `/api/*` to the backend and everything else to the frontend.
 
 On Vercel the app runs the **in-memory store**: serverless functions have no
 disk, so wallets, attempts, and the ladder of losers reset whenever the function
