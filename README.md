@@ -57,7 +57,7 @@ npm run test:e2e --prefix frontend # full player journeys (needs both servers)
 
 1. Push this repo to GitHub, then Import it in Vercel (framework: Other — the
    repo's `vercel.json` handles everything).
-2. That's it. `npm run build` produces `frontend/dist`; the API is served by the
+2. That's it. `npm run build` produces `dist/`; the API is served by the
    catch-all function in `api/[[...route]].ts`.
 
 On Vercel the app runs the **in-memory store**: serverless functions have no
